@@ -41,7 +41,7 @@ class RegisterForm(FlaskForm):
     ]
   )
 
-  sumit = SubmitField("Register")
+  submit = SubmitField("Register")
 
   # custom validators
   def validate_username(self, field):

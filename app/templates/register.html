@@ -2,5 +2,14 @@
 
 {% block body %}
   <h2>Register your account</h2>
+  {% from "_macros.html" import render_field %}
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    {{ render_field(form.username) }}
+    {{ render_field(form.email) }}
+    {{ render_field(form.password) }}
+    {{ render_field(form.confirm_password) }}
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
   <a href="{{ url_for("auth.login")}}"> Already have an account? Login </a>
 {% endblock %}
