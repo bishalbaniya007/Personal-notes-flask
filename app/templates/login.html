@@ -1,8 +1,18 @@
 {% extends "basic.html" %}
 
 {% block body %}
-
+  {% from "_macros.html" import render_field %}
   <h2>Login to your account</h2>
+  <br><br>
+  
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    {{ render_field(form.username) }}
+    {{ render_field(form.password) }}
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+  <br><br>
+
   <a href="{{ url_for("auth.register")}}"> Don't have an account? Register </a>
 
 {% endblock %}
