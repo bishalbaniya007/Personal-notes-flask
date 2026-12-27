@@ -1,8 +1,9 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Regexp, Length
-# from app.extensions import db
-# from app.models import User
+from app.extensions import db
+from app.models import User
+from sqlalchemy import select
 
 class RegisterForm(FlaskForm):
   email = StringField(
@@ -41,7 +42,15 @@ class RegisterForm(FlaskForm):
   )
 
   sumit = SubmitField("Register")
-  
+
+  # custom validators
+  def validate_username(self, field):
+    if db.session.scalar(select(User).where(User.username == field.data)):
+      raise ValidationError("Username is already taken.")
+
+  def validate_email(self, field):
+    if db.session.scalar(select(User).where(User.email == field.data.lower())):
+      raise ValidationError("Email is already taken.")
 
 
 class LoginForm(FlaskForm):
