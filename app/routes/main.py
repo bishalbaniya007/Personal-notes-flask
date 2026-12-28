@@ -1,6 +1,11 @@
-from flask import Blueprint, render_template
-from flask_login import login_required
+from flask import Blueprint, render_template, redirect, url_for, flash
+from flask_login import login_required, current_user
 from app.forms.note_form import Create_Note
+from app.models import Note
+from sqlalchemy import select
+from app.extensions import db
+
+
 
 main = Blueprint("main", __name__)
 
@@ -20,6 +25,18 @@ def create():
   form = Create_Note()
 
   if form.validate_on_submit():
-    pass
+    note = Note(
+      title = form.title.data,
+      content = form.content.data,
+      user = current_user
+    )
+
+    db.session.add(note)
+    db.session.commit()
+
+    flash("Note created successfully", "success")
+    return redirect(url_for("main.dashboard"))
+
+
 
   return render_template("create.html", form=form)
