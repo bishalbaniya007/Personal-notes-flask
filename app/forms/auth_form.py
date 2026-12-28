@@ -28,7 +28,7 @@ class RegisterForm(FlaskForm):
     validators=[
       DataRequired(),
       Length(min=4),
-      Regexp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$',
+      Regexp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{4,}$',
                        message="Password must contain  at least 1 lowercase, 1 uppercase, 1 number, and 1 special character.")
     ]
   )

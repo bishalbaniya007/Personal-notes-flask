@@ -1,4 +1,9 @@
 {% extends "basic.html" %}
 {% block body %}
   <h2> Welcome, {{current_user.username}}</h2>
+  <form method="POST" action="{{ url_for("auth.logout") }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-danger">Logout</button>
+  </form>
+
 {% endblock %}

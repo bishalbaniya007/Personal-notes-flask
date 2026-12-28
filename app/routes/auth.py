@@ -15,7 +15,7 @@ def register():
   if form.validate_on_submit():
     user = User(
       username = form.username.data,
-      email = form.email.data,
+      email = form.email.data.lower(),
       password_hash = generate_password_hash(form.password.data)
     )
 
@@ -45,3 +45,11 @@ def login():
     flash("Invalid username or password.", "danger")
 
   return render_template("login.html", form=form)
+
+
+@auth.route("/logout", methods=["POST"])
+@login_required
+def logout():
+  logout_user()
+  flash("You have been logged out.", "success")
+  return redirect(url_for("main.home"))

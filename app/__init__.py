@@ -10,6 +10,7 @@ def create_app(config_class = Config):
   from app import models
   migrate.init_app(app, db)
   login_manager.init_app(app)
+  login_manager.login_view = "auth.login" # This redirects unauthenticated visitors to your login page.
   csrf.init_app(app)
 
 
