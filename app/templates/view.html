@@ -1,0 +1,40 @@
+{% extends "basic.html" %}
+
+{% block body %}
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title">My Notes</h2>
+    <a href="{{ url_for('main.create') }}" class="btn btn-primary">
+      + Create Note
+    </a>
+  </div>
+
+  <div class="notes-grid">
+    {% for note in notes %}
+      <div class="note-card">
+
+        <div class="note-header">
+          <span class="note-id">Note #{{ note.id }}</span>
+        </div>
+
+        <h5 class="note-title">{{ note.title }}</h5>
+
+        <div class="note-content">
+          {{ note.content }}
+        </div>
+
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h4>No notes yet</h4>
+        <p>You haven't created any notes. Start by creating your first one!</p>
+        <a href="{{ url_for('main.create') }}" class="btn btn-primary">
+          Create Your First Note
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

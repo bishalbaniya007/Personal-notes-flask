@@ -3,7 +3,7 @@
   <h2> Welcome, {{current_user.username}}</h2>
 
   <a class="btn btn-light btn-sm" href="{{ url_for("main.create") }}">Create Note</a>
-  <a class="btn btn-light btn-sm" href="#">View Notes</a>
+  <a class="btn btn-light btn-sm" href="{{ url_for("main.view") }}">View Notes</a>
   <a class="btn btn-light btn-sm" href="#">Edit Note</a>
   <a class="btn btn-light btn-sm" href="#">Delte Note</a>
   <br> <br> <br>

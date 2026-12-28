@@ -40,3 +40,12 @@ def create():
 
 
   return render_template("create.html", form=form)
+
+
+@main.route("/view_note", methods=["GET"])
+@login_required
+def view():
+  my_notes = db.session.scalars(
+    select(Note).where(Note.user == current_user)
+  ).all()
+  return render_template("view.html", notes=my_notes)
