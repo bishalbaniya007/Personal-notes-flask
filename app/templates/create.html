@@ -1,12 +1,32 @@
 {% extends "basic.html" %}
 
 {% block body %}
-  <h2> Create  a Note </h2>
-  {% from "_macros.html" import render_field %}
-  <form method="POST">
-    {{ form.hidden_tag() }}
-    {{ render_field(form.title) }}
-    {{ render_field(form.content) }}
-    {{ form.submit(class="btn btn-primary") }}
-  </form>
+<div class="form-page">
+  <div class="note-form-card">
+
+    <a href="{{ url_for('main.view') }}" class="back-link">
+      ← Back to My Notes
+    </a>
+
+    <h2 class="form-heading">Your Note</h2>
+    <p class="form-subtitle">Capture your thoughts and ideas.</p>
+
+    {% from "_macros.html" import render_field %}
+
+    <form method="POST">
+      {{ form.hidden_tag() }}
+
+      {{ render_field(form.title) }}
+      {{ render_field(form.content) }}
+
+      <div class="form-actions">
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="{{ url_for('main.view') }}" class="btn btn-light">
+          Cancel
+        </a>
+      </div>
+    </form>
+
+  </div>
+</div>
 {% endblock %}
