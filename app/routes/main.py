@@ -37,18 +37,26 @@ def create():
     flash("Note created successfully", "success")
     return redirect(url_for("main.dashboard"))
 
-
-
   return render_template("create.html", form=form)
 
 
 @main.route("/view_note", methods=["GET"])
 @login_required
 def view():
-  my_notes = db.session.scalars(
-    select(Note).where(Note.user == current_user)
-  ).all()
-  return render_template("view.html", notes=my_notes)
+  search = request.args.get("q", "").strip()
+
+  if search:
+    like_term = f"%{search}%"
+    my_notes = db.session.scalars(
+      select(Note).where(Note.title.ilike(like_term), Note.user == current_user)
+    ).all()
+
+  else:
+    my_notes = db.session.scalars(
+      select(Note).where(Note.user == current_user)
+    ).all()
+    
+  return render_template("view.html", notes=my_notes, search=search)
 
 
 @main.route("/edit/<int:note_id>", methods=["GET", "POST"])
